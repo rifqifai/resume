@@ -410,4 +410,181 @@
 
     resize();
   })();
+
+  /* ---------- Projects section: square dot-matrix background with twinkling dots ---------- */
+  (function initProjectsDotGrid() {
+    var section = document.getElementById("projects");
+    var canvas = document.getElementById("projectsDotsCanvas");
+    if (!section || !canvas) return;
+
+    var ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var animId = null;
+    var isVisible = false;
+    var isRunning = false;
+
+    var step = 32;
+    var dotSize = 2.5;
+    var twinklers = [];
+
+    function layout() {
+      var cols = Math.max(1, Math.floor(width / step));
+      var rows = Math.max(1, Math.floor(height / step));
+      var startX = (width - (cols - 1) * step) / 2;
+      var startY = (height - (rows - 1) * step) / 2;
+      return { cols: cols, rows: rows, startX: startX, startY: startY };
+    }
+
+    function resize() {
+      var r = section.getBoundingClientRect();
+      width = Math.max(1, Math.floor(r.width));
+      height = Math.max(1, Math.floor(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var L = layout();
+      var totalGridDots = L.cols * L.rows;
+      var count = Math.max(12, Math.min(60, Math.floor(totalGridDots * 0.045)));
+      twinklers = [];
+      var used = {};
+
+      for (var i = 0; i < count; i++) {
+        var col = Math.floor(Math.random() * L.cols);
+        var row = Math.floor(Math.random() * L.rows);
+        var key = col + "_" + row;
+        if (used[key]) continue;
+        used[key] = true;
+        twinklers.push({
+          x: L.startX + col * step,
+          y: L.startY + row * step,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.035,
+          minAlpha: 0.08,
+          maxAlpha: 0.85 + Math.random() * 0.15,
+          color: Math.random() > 0.4 ? "indigo" : "cyan"
+        });
+      }
+
+      if (prefersReducedMotion) drawStatic();
+    }
+
+
+    function drawStatic() {
+      ctx.clearRect(0, 0, width, height);
+      var isDark = document.documentElement.dataset.theme !== "light";
+      var baseAlpha = isDark ? 0.22 : 0.18;
+      var L = layout();
+
+      ctx.fillStyle = isDark
+        ? "rgba(220, 225, 250, " + baseAlpha + ")"
+        : "rgba(30, 35, 60, " + baseAlpha + ")";
+
+      for (var c = 0; c < L.cols; c++) {
+        for (var r = 0; r < L.rows; r++) {
+          var x = L.startX + c * step - dotSize / 2;
+          var y = L.startY + r * step - dotSize / 2;
+          ctx.fillRect(x, y, dotSize, dotSize);
+        }
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      var isDark = document.documentElement.dataset.theme !== "light";
+      var baseAlpha = isDark ? 0.22 : 0.18;
+      var L = layout();
+
+      // Static uniform square dots
+      ctx.fillStyle = isDark
+        ? "rgba(220, 225, 250, " + baseAlpha + ")"
+        : "rgba(30, 35, 60, " + baseAlpha + ")";
+
+      for (var c = 0; c < L.cols; c++) {
+        for (var r = 0; r < L.rows; r++) {
+          var x = L.startX + c * step - dotSize / 2;
+          var y = L.startY + r * step - dotSize / 2;
+          ctx.fillRect(x, y, dotSize, dotSize);
+        }
+      }
+
+      // Animated breathing/twinkling dots
+      for (var i = 0; i < twinklers.length; i++) {
+        var t = twinklers[i];
+        t.phase += t.speed;
+        var wave = (Math.cos(t.phase) + 1) / 2; // 0..1
+        var alpha = t.minAlpha + wave * (t.maxAlpha - t.minAlpha);
+
+        if (alpha > 0.42) {
+          var glowSize = dotSize + wave * 1.5;
+          var glowColor = isDark
+            ? (t.color === "cyan" ? "rgba(34, 211, 238, " : "rgba(168, 85, 247, ")
+            : (t.color === "cyan" ? "rgba(14, 165, 233, " : "rgba(124, 58, 237, ");
+
+          ctx.fillStyle = glowColor + (alpha * 0.35) + ")";
+          ctx.fillRect(t.x - glowSize, t.y - glowSize, glowSize * 2, glowSize * 2);
+
+          ctx.fillStyle = glowColor + alpha + ")";
+          ctx.fillRect(t.x - glowSize / 2, t.y - glowSize / 2, glowSize, glowSize);
+        } else {
+          ctx.fillStyle = isDark
+            ? "rgba(220, 225, 250, " + (baseAlpha * (0.6 + wave * 0.4)) + ")"
+            : "rgba(30, 35, 60, " + (baseAlpha * (0.6 + wave * 0.4)) + ")";
+          ctx.fillRect(t.x - dotSize / 2, t.y - dotSize / 2, dotSize, dotSize);
+        }
+      }
+
+      animId = requestAnimationFrame(render);
+    }
+
+    function start() {
+      if (isRunning || prefersReducedMotion) return;
+      isRunning = true;
+      animId = requestAnimationFrame(render);
+    }
+
+    function stop() {
+      isRunning = false;
+      if (animId) cancelAnimationFrame(animId);
+      animId = null;
+    }
+
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            isVisible = entry.isIntersecting;
+            if (isVisible && document.visibilityState === "visible") start();
+            else stop();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(section);
+    } else {
+      isVisible = true;
+      start();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && isVisible) start();
+      else stop();
+    });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        if (prefersReducedMotion) drawStatic();
+      }, 150);
+    });
+
+    resize();
+  })();
 })();
