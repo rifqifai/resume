@@ -8,6 +8,10 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function tr(s) {
+    return window.I18N ? window.I18N.t(s) : s;
+  }
+
   /* ---------- Theme toggle ---------- */
   var themeToggle = document.getElementById("themeToggle");
   var root = document.documentElement;
@@ -19,7 +23,7 @@
     } catch (e) {}
     themeToggle.setAttribute(
       "aria-label",
-      theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      theme === "dark" ? tr("Switch to light mode") : tr("Switch to dark mode")
     );
     updateThemeMeta(theme);
   }
@@ -48,7 +52,7 @@
     navLinks.classList.remove("open");
     burger.classList.remove("open");
     burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Open menu");
+    burger.setAttribute("aria-label", tr("Open menu"));
   }
 
   if (burger && navLinks) {
@@ -56,7 +60,7 @@
       var isOpen = navLinks.classList.toggle("open");
       burger.classList.toggle("open", isOpen);
       burger.setAttribute("aria-expanded", String(isOpen));
-      burger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      burger.setAttribute("aria-label", isOpen ? tr("Close menu") : tr("Open menu"));
     });
 
     navLinks.addEventListener("click", function (e) {
@@ -120,18 +124,26 @@
 
   /* ---------- Typewriter effect ---------- */
   var typedEl = document.getElementById("typed");
-  if (typedEl && !prefersReducedMotion) {
-    var phrases = [
-      "Software Engineer",
-      "Frontend Engineer",
-      "Web & E-Commerce Technology",
-      "Lecturer"
-    ];
+  var typeRunId = 0;
+
+  function startTypewriter() {
+    if (!typedEl || prefersReducedMotion) return;
+    var phrases = window.I18N
+      ? window.I18N.phrases()
+      : [
+          "Software Engineer",
+          "Frontend Engineer",
+          "Web & E-Commerce Technology",
+          "Lecturer"
+        ];
     var phraseIndex = 0;
     var charIndex = 0;
     var deleting = false;
+    var runId = ++typeRunId;
+    typedEl.textContent = "";
 
     function type() {
+      if (runId !== typeRunId) return; // superseded by a language change
       var current = phrases[phraseIndex];
       if (!deleting) {
         charIndex++;
@@ -155,6 +167,26 @@
       }
     }
     setTimeout(type, 600);
+  }
+
+  startTypewriter();
+  if (window.I18N) {
+    window.I18N.onChange(function () {
+      // Re-localize dynamic ARIA labels, then restart the typewriter.
+      if (themeToggle && root.dataset.theme) {
+        themeToggle.setAttribute(
+          "aria-label",
+          root.dataset.theme === "dark"
+            ? tr("Switch to light mode")
+            : tr("Switch to dark mode")
+        );
+      }
+      if (burger && navLinks) {
+        var isOpen = navLinks.classList.contains("open");
+        burger.setAttribute("aria-label", isOpen ? tr("Close menu") : tr("Open menu"));
+      }
+      startTypewriter();
+    });
   }
 
   /* ---------- Marquee: duplicate content for seamless loop ---------- */

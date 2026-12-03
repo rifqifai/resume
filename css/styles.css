@@ -411,7 +411,7 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: center;
   width: 36px;
-  height: 36px;
+  height: 20px;
   padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
@@ -491,6 +491,38 @@ button { font-family: inherit; }
 .theme-toggle .icon-moon { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+.lang-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  height: 34px;
+  color: var(--text);
+  opacity: .55;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: .4em .7em;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity .2s, background .25s, color .25s;
+}
+.lang-toggle button:hover { opacity: .85; }
+.lang-toggle button.active {
+  opacity: 1;
+  background: var(--gradient-primary);
+  color: #fff;
+}
 
 .nav-burger {
   display: none;
@@ -1207,10 +1239,12 @@ button { font-family: inherit; }
 /* ---------- Responsive ---------- */
 
 /* Intermediate breakpoint: 961–1030px — show ellipsis for overflow nav items */
-@media (min-width: 961px) and (max-width: 1030px) {
-  .nav-more { display: block; }
+@media (min-width: 961px) and (max-width: 1200px) {
+  .nav-more { display: flex; }
 
   /* Hide the last 4 nav links (Experience, Projects, Education, Contact) — they move into the dropdown */  
+  .nav-links > li:nth-child(4),  /* Experience */
+  .nav-links > li:nth-child(5),   /* Projects */
   .nav-links > li:nth-child(6),   /* Education */
   .nav-links > li:nth-child(7) {  /* Contact */
     display: none;
