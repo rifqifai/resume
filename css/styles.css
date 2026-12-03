@@ -369,7 +369,9 @@ button { font-family: inherit; }
 .nav-links {
   display: flex;
   gap: 4px;
-  margin-left: auto;
+  margin: 0 auto;
+  gap: 25px;
+  align-items: center;
 }
 /* The CV button duplicated inside the mobile dropdown only makes sense
    once .nav-links collapses into a vertical menu — keep it out of the
@@ -377,7 +379,7 @@ button { font-family: inherit; }
 .nav-links .nav-cta { display: none; }
 .nav-link {
   position: relative;
-  padding: 8px 12px;
+  padding: 8px 0;
   font-size: .95rem;
   font-weight: 500;
   color: var(--text-soft);
@@ -388,7 +390,7 @@ button { font-family: inherit; }
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 12px; right: 12px; bottom: 2px;
+  left: 0; right: 0; bottom: 2px;
   height: 2px;
   border-radius: 2px;
   background: var(--gradient-primary);
@@ -398,6 +400,77 @@ button { font-family: inherit; }
 }
 .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
 .nav-link.active { color: var(--text); }
+
+/* ---------- Nav more (ellipsis dropdown) for intermediate breakpoint ---------- */
+.nav-more {
+  position: relative;
+  display: none;
+}
+.nav-more-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .25s, border-color .25s, transform .2s;
+}
+.nav-more-trigger:hover {
+  background: var(--surface-strong);
+  border-color: var(--grad-3);
+  transform: scale(1.05);
+}
+.nav-more-trigger:focus-visible {
+  outline: 3px solid var(--grad-5);
+  outline-offset: 3px;
+}
+.nav-more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--header-bg);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+  z-index: 100;
+  list-style: none;
+}
+.nav-more:hover .nav-more-dropdown,
+.nav-more:focus-within .nav-more-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-more-dropdown .nav-link {
+  display: block;
+  padding: 10px 14px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  border-radius: var(--radius-sm);
+  transition: color .2s, background .2s;
+  white-space: nowrap;
+}
+.nav-more-dropdown .nav-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.nav-more-dropdown .nav-link::after { display: none; }
 
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 
@@ -1132,6 +1205,18 @@ button { font-family: inherit; }
 .reveal.in-view { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
+
+/* Intermediate breakpoint: 961–1030px — show ellipsis for overflow nav items */
+@media (min-width: 961px) and (max-width: 1030px) {
+  .nav-more { display: block; }
+
+  /* Hide the last 4 nav links (Experience, Projects, Education, Contact) — they move into the dropdown */  
+  .nav-links > li:nth-child(6),   /* Education */
+  .nav-links > li:nth-child(7) {  /* Contact */
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .about-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1192,6 +1277,7 @@ button { font-family: inherit; }
 
   .nav-burger { display: flex; }
   .nav-actions > .btn-resume { display: none; }
+  .nav-more { display: none; }
 }
 
 @media (max-width: 720px) {
