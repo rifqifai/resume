@@ -505,6 +505,7 @@ button { font-family: inherit; }
   appearance: none;
   border: 0;
   background: transparent;
+  width: 34px;
   height: 34px;
   color: var(--text);
   opacity: .55;
@@ -1297,15 +1298,29 @@ button { font-family: inherit; }
   /* CV button reappears here, inside the mobile dropdown, since the
      header's own copy is hidden below. Full-width so it matches the
      stacked nav links instead of floating as a small pill. */
+  /* Language switcher shares this row with the CV button — the <li>
+     becomes a flex row and both children split the width evenly. */
   .nav-links .nav-cta {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-top: 6px;
     padding-top: 18px;
     border-top: 1px solid var(--border);
   }
+  .nav-links .nav-cta .lang-toggle {
+    flex: 1;
+    min-width: 0;
+  }
+  .nav-links .nav-cta .lang-toggle button {
+    flex: 1;
+    padding: .6em 1em;
+  }
   .nav-links .nav-cta .btn-resume {
     display: flex;
-    width: 100%;
+    flex: 1;
+    width: auto;
+    height: 42px;
     padding: .85em 1.6em;
   }
 

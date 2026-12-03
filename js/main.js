@@ -72,6 +72,44 @@
     });
   }
 
+  /* ---------- Language toggle placement ----------
+     On narrow screens (<=960px) the toggle moves inside the mobile
+     nav dropdown, sharing one row with the Download CV button; on
+     wider screens
+     it returns to .nav-actions. Same DOM node is reused so i18n
+     bindings stay intact. */
+  var langToggleEl = document.getElementById("langToggle");
+  var langMedia =
+    window.matchMedia && window.matchMedia("(max-width: 960px)");
+
+  function placeLangToggle() {
+    if (!langToggleEl || !navLinks || !langMedia) return;
+    var navCtaLi = navLinks.querySelector(".nav-cta");
+    if (langMedia.matches) {
+      // Share one row with the Download CV button inside the mobile menu.
+      if (navCtaLi && langToggleEl.parentNode !== navCtaLi) {
+        navCtaLi.insertBefore(langToggleEl, navCtaLi.firstChild);
+      }
+    } else {
+      var navActions = document.querySelector(".nav-actions");
+      if (navActions && langToggleEl.parentNode !== navActions) {
+        navActions.insertBefore(
+          langToggleEl,
+          navActions.querySelector(".btn-resume")
+        );
+      }
+    }
+  }
+
+  if (langMedia) {
+    placeLangToggle();
+    if (langMedia.addEventListener) {
+      langMedia.addEventListener("change", placeLangToggle);
+    } else if (langMedia.addListener) {
+      langMedia.addListener(placeLangToggle);
+    }
+  }
+
   /* ---------- Header scrolled state ---------- */
   var header = document.getElementById("siteHeader");
   function onScrollHeader() {
