@@ -254,7 +254,7 @@
       "experience.title":
         'Saya pernah <span class="gradient-text">bekerja</span>',
       "projects.title":
-        'Proyek <span class="gradient-text">unggulan</span>',
+        'Proyek <span class="gradient-text">pilihan</span>',
       "education.title":
         '<span class="gradient-text">Latar belakang</span> saya',
       "cta.title":
