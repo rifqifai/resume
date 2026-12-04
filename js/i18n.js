@@ -167,6 +167,7 @@
     /* ---- Projects ---- */
     "What I’ve Built": "Yang Telah Saya Bangun",
     "Core strengths behind my work.": "Kekuatan inti di balik karya saya.",
+    "Ecommerce Technology": "Teknologi E-Commerce",
     "Contributed to developing Nick Scali Australia's e-commerce website using a headless architecture with Contentful CMS, React PWA, and GraphQL to deliver dynamic, scalable, and seamless shopping experiences.":
       "Berkontribusi dalam pengembangan situs e-commerce Nick Scali Australia menggunakan arsitektur headless dengan Contentful CMS, React PWA, dan GraphQL untuk menghadirkan pengalaman belanja yang dinamis, skalabel, dan mulus.",
     "Customized League World's e-commerce website using Shopify, implementing storefront features, product catalog management, shopping experiences, and integrations to support online retail operations.":
@@ -180,7 +181,17 @@
     "Developed and customized ERHA Store's e-commerce storefront using Magento 2 Luma, leveraging LESS, jQuery, and KnockoutJS to implement responsive interfaces and interactive shopping features.":
       "Mengembangkan dan menyesuaikan storefront e-commerce ERHA Store menggunakan Magento 2 Luma, memanfaatkan LESS, jQuery, dan KnockoutJS untuk mengimplementasikan antarmuka responsif dan fitur belanja interaktif.",
     "Visit Site": "Kunjungi Situs",
+    "Academic System": "Sistem Akademik",
+    "Computer Based Test": "Tes Berbasis Komputer",
+    "Computer-based testing platform featuring admin dashboard for exam creation, question bank management, participant registration, and result analytics. Secure exam engine enforces fullscreen, camera proctoring, tab-switch penalties, auto-save, and manual progress saving during timed assessments.":
+      "Platform ujian berbasis komputer dengan dasbor admin untuk pembuatan ujian, manajemen bank soal, registrasi peserta, dan analitik hasil. System ujian yang memiliki tampilan fullscreen, proctoring kamera, penalti saat ganti tab, auto-save, dan simpan manual selama ujian berwaktu.",
     "More contribution on GitHub": "Kontribusi lain di GitHub",
+    "Academic Information System": "Sistem Informasi Akademik",
+    "SIAKAD multi-role: Superadmin/Admin Faculty manage master data, lecturers, rooms, KRS, KP, thesis, users. Lecturers handle guidance, attendance, LMS, materials, grading, presence, tasks. Students access dashboard, AI advisor, biodata, KHS, transcript, schedule, attendance, tasks, materials, KP, export.":
+      "SIAKAD multi-role: Superadmin/Admin Fakultas kelola master data, dosen, ruangan, KRS, KP, skripsi, user. Dosen handle bimbingan, kehadiran, LMS, materi, penilaian, presensi, tugas. Mahasiswa akses dashboard, AI advisor, biodata, KHS, transkrip, jadwal, presensi, tugas, materi, KP, export.",
+      "Student Admission System": "Sistem Penerimaan Mahasiswa Baru",
+      "PMB system manages new student admissions. Admins configure programs, quotas, verify documents, validate payments, publish announcements, set acceptance status. Students register, fill forms, upload documents, submit payment proofs, track application status, view announcements.":
+      "Sistem PMB mengelola penerimaan mahasiswa baru. Admin mengatur program, kuota, verifikasi dokumen, validasi pembayaran, publikasi pengumuman, menetapkan status diterima. Mahasiswa mendaftar, mengisi formulir, mengunggah dokumen, mengirim bukti pembayaran, melacak status aplikasi, melihat pengumuman.",
     "Explore More": "Jelajahi Selengkapnya",
 
     /* ---- Education ---- */
