@@ -657,4 +657,71 @@
 
     resize();
   })();
+
+  /* ---------- Project image lightbox ----------
+     Clicking a project screenshot opens it in a full-screen popup. */
+  (function initImageLightbox() {
+    var images = Array.prototype.slice.call(
+      document.querySelectorAll(".project-media-img")
+    );
+    if (!images.length) return;
+
+    var box = document.createElement("div");
+    box.className = "image-lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML =
+      '<button class="image-lightbox-close" type="button" aria-label="Close image preview">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
+      '<img class="image-lightbox-img" alt="" />';
+    document.body.appendChild(box);
+
+    var boxImg = box.querySelector(".image-lightbox-img");
+    var closeBtn = box.querySelector(".image-lightbox-close");
+    var lastFocus = null;
+
+    function open(img) {
+      lastFocus = document.activeElement;
+      boxImg.src = img.currentSrc || img.src;
+      boxImg.alt = img.alt || "";
+      box.classList.add("open");
+      box.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (!box.classList.contains("open")) return;
+      box.classList.remove("open");
+      box.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      lastFocus = null;
+    }
+
+    images.forEach(function (img) {
+      img.setAttribute("role", "button");
+      img.setAttribute("tabindex", "0");
+      img.style.cursor = "pointer";
+      img.addEventListener("click", function () {
+        open(img);
+      });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          open(img);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", close);
+    box.addEventListener("click", function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+  })();
 })();
