@@ -31,7 +31,7 @@
   function updateThemeMeta(theme) {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#0b0a1a" : "#eef0fb");
+      meta.setAttribute("content", theme === "dark" ? "#08111f" : "#f4f8fd");
     }
   }
 
@@ -332,12 +332,12 @@
         hex = hex.split("").map(function (c) { return c + c; }).join("");
       }
       var num = parseInt(hex, 16);
-      if (isNaN(num)) return { r: 139, g: 92, b: 246 };
+      if (isNaN(num)) return { r: 37, g: 99, b: 235 };
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
     var palette = [
-      hexToRgb(styles.getPropertyValue("--grad-2")), // violet
-      hexToRgb(styles.getPropertyValue("--grad-3")), // indigo
+      hexToRgb(styles.getPropertyValue("--grad-2")),
+      hexToRgb(styles.getPropertyValue("--grad-3")),
       hexToRgb(styles.getPropertyValue("--grad-5"))  // ocean blue
     ];
 
@@ -537,7 +537,7 @@
           speed: 0.02 + Math.random() * 0.035,
           minAlpha: 0.08,
           maxAlpha: 0.85 + Math.random() * 0.15,
-          color: Math.random() > 0.4 ? "indigo" : "cyan"
+          color: Math.random() > 0.4 ? "blue" : "cyan"
         });
       }
 
@@ -552,8 +552,8 @@
       var L = layout();
 
       ctx.fillStyle = isDark
-        ? "rgba(220, 225, 250, " + baseAlpha + ")"
-        : "rgba(30, 35, 60, " + baseAlpha + ")";
+        ? "rgba(219, 234, 254, " + baseAlpha + ")"
+        : "rgba(30, 58, 95, " + baseAlpha + ")";
 
       for (var c = 0; c < L.cols; c++) {
         for (var r = 0; r < L.rows; r++) {
@@ -572,8 +572,8 @@
 
       // Static uniform square dots
       ctx.fillStyle = isDark
-        ? "rgba(220, 225, 250, " + baseAlpha + ")"
-        : "rgba(30, 35, 60, " + baseAlpha + ")";
+        ? "rgba(219, 234, 254, " + baseAlpha + ")"
+        : "rgba(30, 58, 95, " + baseAlpha + ")";
 
       for (var c = 0; c < L.cols; c++) {
         for (var r = 0; r < L.rows; r++) {
@@ -593,8 +593,8 @@
         if (alpha > 0.42) {
           var glowSize = dotSize + wave * 1.5;
           var glowColor = isDark
-            ? (t.color === "cyan" ? "rgba(34, 211, 238, " : "rgba(168, 85, 247, ")
-            : (t.color === "cyan" ? "rgba(14, 165, 233, " : "rgba(124, 58, 237, ");
+            ? (t.color === "cyan" ? "rgba(34, 211, 238, " : "rgba(59, 130, 246, ")
+            : (t.color === "cyan" ? "rgba(14, 165, 233, " : "rgba(37, 99, 235, ");
 
           ctx.fillStyle = glowColor + (alpha * 0.35) + ")";
           ctx.fillRect(t.x - glowSize, t.y - glowSize, glowSize * 2, glowSize * 2);
@@ -603,8 +603,8 @@
           ctx.fillRect(t.x - glowSize / 2, t.y - glowSize / 2, glowSize, glowSize);
         } else {
           ctx.fillStyle = isDark
-            ? "rgba(220, 225, 250, " + (baseAlpha * (0.6 + wave * 0.4)) + ")"
-            : "rgba(30, 35, 60, " + (baseAlpha * (0.6 + wave * 0.4)) + ")";
+            ? "rgba(219, 234, 254, " + (baseAlpha * (0.6 + wave * 0.4)) + ")"
+            : "rgba(30, 58, 95, " + (baseAlpha * (0.6 + wave * 0.4)) + ")";
           ctx.fillRect(t.x - dotSize / 2, t.y - dotSize / 2, dotSize, dotSize);
         }
       }
