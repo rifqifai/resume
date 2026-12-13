@@ -3,9 +3,9 @@
    - Text nodes are auto-translated: any visible text node whose trimmed
      English content exists as a key in TEXT_ID is swapped on language change.
    - Elements may opt in explicitly:
-       data-i18n-html="key"  -> innerHTML comes from BLOCKS[lang][key]
-       data-i18n-aria        -> aria-label is translated like a text node
-       data-no-i18n          -> subtree is never touched
+        data-i18n-html="key"  -> innerHTML comes from BLOCKS[lang][key]
+        data-i18n-aria        -> aria-label is translated like a text node
+        data-no-i18n          -> subtree is never touched
    - Add a new language by adding an entry to LANGS and a TEXT_<LANG> map.
    ========================================================================== */
 (function () {
@@ -22,22 +22,21 @@
     "More navigation items": "Item navigasi lainnya",
     "More": "Lainnya",
     "Download CV": "Unduh CV",
-    "Download Resume": "Unduh Resume",
     "Open menu": "Buka menu",
     "Close menu": "Tutup menu",
     "Switch to light mode": "Beralih ke mode terang",
     "Switch to dark mode": "Beralih ke mode gelap",
+    "Toggle dark / light mode": "Ganti mode terang / gelap",
     "Switch language": "Ganti bahasa",
     "Scroll down to about section": "Gulir ke bagian tentang",
     "Introduction": "Perkenalan",
     "Career highlights": "Sorotan karier",
     "Social links": "Tautan sosial",
-    "Rifqi Fauzi Rahmadzani — home": "Rifqi Fauzi Rahmadzani — beranda",
+    "RifqiFai — Rifqi Fauzi Rahmadzani, home": "RifqiFai — Rifqi Fauzi Rahmadzani, beranda",
     "Rifqi Fauzi Rahmadzani — Software Engineer & Frontend Specialist":
       "Rifqi Fauzi Rahmadzani — Software Engineer & Spesialis Frontend",
 
     /* ---- Nav ---- */
-    "Intro": "Perkenalan",
     "About": "Tentang",
     "Skills": "Keahlian",
     "Experience": "Pengalaman",
@@ -47,15 +46,15 @@
     "Home": "Beranda",
 
     /* ---- Hero ---- */
-    "Looking for freelance or remote projects": "Mencari proyek freelance atau remote",
+    "Open to freelance and remote work": "Terbuka untuk proyek freelance dan remote",
     "Practitioner": "Praktisi",
-    "Academician": "Akademisi",
+    "Academic": "Akademisi",
     "Hi, I'm": "Halo, saya",
     "View My Projects": "Lihat Proyek Saya",
-    "View My Researches": "Lihat Penelitian Saya",
+    "View My Publications": "Lihat Publikasi Saya",
     "Years experience": "Tahun pengalaman",
     "Companies & institutions": "Perusahaan & institusi",
-    "Core expertise areas": "Bidang keahlian inti",
+    "Core skill areas": "Bidang keahlian inti",
     "Software Engineer · Frontend Engineer · Web & E-Commerce Technology · Lecturer":
       "Software Engineer · Frontend Engineer · Teknologi Web & E-Commerce · Dosen",
 
@@ -67,8 +66,8 @@
       "Software Engineer · Frontend Engineer · Dosen",
 
     /* ---- Skills ---- */
-    "Core expertise across software engineering, frontend, e-commerce, integration, data, and education.":
-      "Keahlian inti di bidang rekayasa perangkat lunak, frontend, e-commerce, integrasi, data, dan pendidikan.",
+    "The areas I work across: software engineering, frontend and PWA, e-commerce, integration and analytics, data, and teaching.":
+      "Bidang yang saya tekuni: rekayasa perangkat lunak, frontend dan PWA, e-commerce, integrasi dan analitik, data, serta pengajaran.",
     "Software Engineering": "Rekayasa Perangkat Lunak",
     "Web Application Development, Frontend Engineering, E-Commerce Development":
       "Pengembangan Aplikasi Web, Rekayasa Frontend, Pengembangan E-Commerce",
@@ -103,7 +102,7 @@
     "Database Management": "Manajemen Database",
     "Search Technology": "Teknologi Pencarian",
     "Basic Machine Learning & NLP": "Machine Learning & NLP Dasar",
-    "Other": "Lainnya",
+    "Documentation, Testing & Teaching": "Dokumentasi, Pengujian & Pengajaran",
     "Technical Documentation, System Analysis, Software Testing":
       "Dokumentasi Teknis, Analisis Sistem, Pengujian Perangkat Lunak",
     "Technical Documentation": "Dokumentasi Teknis",
@@ -114,91 +113,91 @@
     "Team Collaboration": "Kolaborasi Tim",
 
     /* ---- Experience ---- */
-    "Professional experience and organizational & community involvement.":
+    "Professional roles, plus organizational and community involvement.":
       "Pengalaman profesional serta keterlibatan dalam organisasi & komunitas.",
     "Current": "Saat ini",
-    "Past": "Lalu",
+    "Past": "Sebelumnya",
     "Lecturer": "Dosen",
     "Vice Chairman": "Wakil Ketua",
     "Laboratory Assistant": "Asisten Laboratorium",
-    "Staff of Regeneration": "Staf Regenerasi",
-    "Develop and maintain modern e-commerce frontend applications using React, Next.js, and PWA technologies.":
-      "Mengembangkan dan memelihara aplikasi frontend e-commerce modern menggunakan React, Next.js, dan teknologi PWA.",
-    "Implement frontend features and integrate backend services through GraphQL, APIs, Magento 2, CMS, payment gateways, and third-party systems.":
-      "Mengimplementasikan fitur frontend dan mengintegrasikan layanan backend melalui GraphQL, API, Magento 2, CMS, payment gateway, dan sistem pihak ketiga.",
-    "Perform debugging, troubleshooting, and root-cause analysis to resolve frontend, API, rendering, hydration, and integration issues.":
-      "Melakukan debugging, troubleshooting, dan analisis akar masalah untuk menyelesaikan isu frontend, API, rendering, hydration, dan integrasi.",
-    "Optimize application performance and user experience while collaborating with cross-functional teams through Git-based workflows, code reviews, and release management.":
-      "Mengoptimalkan performa aplikasi dan pengalaman pengguna sambil berkolaborasi dengan tim lintas fungsi melalui alur kerja berbasis Git, code review, dan manajemen rilis.",
-    "Deliver lectures and practical sessions in information technology and software development, connecting academic concepts with real-world industry practices.":
-      "Memberikan kuliah dan sesi praktikum di bidang teknologi informasi dan pengembangan perangkat lunak, menghubungkan konsep akademik dengan praktik industri nyata.",
-    "Develop learning materials, assignments, practical exercises, and project-based learning activities while guiding students in programming, system design, and application development.":
-      "Mengembangkan materi pembelajaran, tugas, latihan praktikum, dan kegiatan pembelajaran berbasis proyek sambil membimbing mahasiswa dalam pemrograman, desain sistem, dan pengembangan aplikasi.",
-    "Actively participate in academic research and scientific writing, including developing, publishing, and contributing to scholarly articles and other scientific publications.":
-      "Aktif berpartisipasi dalam penelitian akademik dan penulisan ilmiah, termasuk mengembangkan, menerbitkan, dan berkontribusi pada artikel ilmiah serta publikasi ilmiah lainnya.",
-    "Develop and maintain web applications and e-commerce solutions, building reusable frontend components based on business and technical requirements.":
+    "Regeneration Staff": "Staf Regenerasi",
+    "Build and maintain e-commerce frontend applications with React, Next.js, and PWA.":
+      "Membangun dan memelihara aplikasi frontend e-commerce dengan React, Next.js, dan PWA.",
+    "Build frontend features and connect them to backend services through GraphQL, APIs, Magento 2, CMS, payment gateways, and third-party systems.":
+      "Membangun fitur frontend dan menghubungkannya ke layanan backend melalui GraphQL, API, Magento 2, CMS, payment gateway, dan sistem pihak ketiga.",
+    "Debug frontend, API, rendering, hydration, and integration issues down to root cause.":
+      "Menelusuri isu frontend, API, rendering, hydration, dan integrasi sampai ke akar masalahnya.",
+    "Improve application performance while working with cross-functional teams through Git workflows, code reviews, and release management.":
+      "Meningkatkan performa aplikasi, berkolaborasi dengan tim lintas fungsi melalui alur kerja Git, code review, dan manajemen rilis.",
+    "Teach information technology and software development courses and practical sessions, tying academic concepts to industry practice.":
+      "Memberikan kuliah dan sesi praktikum di bidang teknologi informasi dan pengembangan perangkat lunak, menghubungkan konsep akademik dengan praktik industri.",
+    "Prepare course materials, assignments, and project-based exercises, and guide students through programming, system design, and application development.":
+      "Menyusun materi kuliah, tugas, dan latihan berbasis proyek, serta membimbing mahasiswa dalam pemrograman, desain sistem, dan pengembangan aplikasi.",
+    "Contribute to academic research and scientific writing, and publish scholarly articles.":
+      "Terlibat dalam penelitian akademik dan penulisan ilmiah, termasuk menyusun dan menerbitkan artikel.",
+    "Developed and maintained web applications and e-commerce solutions, building reusable frontend components from business and technical requirements.":
       "Mengembangkan dan memelihara aplikasi web serta solusi e-commerce, membangun komponen frontend yang dapat digunakan kembali berdasarkan kebutuhan bisnis dan teknis.",
-    "Implement and customize Magento 2 features, integrating applications with backend services, GraphQL, APIs, CMS, payment systems, and third-party platforms.":
+    "Implemented and customized Magento 2 features, integrating applications with backend services, GraphQL, APIs, CMS, payment systems, and third-party platforms.":
       "Mengimplementasikan dan menyesuaikan fitur Magento 2, mengintegrasikan aplikasi dengan layanan backend, GraphQL, API, CMS, sistem pembayaran, dan platform pihak ketiga.",
-    "Support key e-commerce functionalities, including product catalogs, checkout, customer features, payment methods, and analytics tracking using Google Tag Manager and GA4.":
-      "Mendukung fungsionalitas e-commerce utama, termasuk katalog produk, checkout, fitur pelanggan, metode pembayaran, dan pelacakan analitik menggunakan Google Tag Manager dan GA4.",
-    "Perform debugging, troubleshooting, code refactoring, and performance improvements to ensure application stability, scalability, and reliability.":
-      "Melakukan debugging, troubleshooting, refactoring kode, dan peningkatan performa untuk memastikan stabilitas, skalabilitas, dan keandalan aplikasi.",
-    "Collaborate with development teams through Git workflows, pull requests, code reviews, and deployment processes.":
+    "Worked on core e-commerce functionality: product catalogs, checkout, customer features, payment methods, and analytics tracking with Google Tag Manager and GA4.":
+      "Menangani fungsi e-commerce utama: katalog produk, checkout, fitur pelanggan, metode pembayaran, dan pelacakan analitik dengan Google Tag Manager dan GA4.",
+    "Debugged, refactored, and tuned performance to keep applications stable, scalable, and reliable.":
+      "Melakukan debugging, refactoring, dan optimasi performa agar aplikasi tetap stabil, skalabel, dan andal.",
+    "Worked with development teams through Git workflows, pull requests, code reviews, and deployments.":
       "Berkolaborasi dengan tim pengembangan melalui alur kerja Git, pull request, code review, dan proses deployment.",
-    "Implement frontend interfaces based on design and application requirements.":
+    "Implemented frontend interfaces from design and application requirements.":
       "Mengimplementasikan antarmuka frontend berdasarkan desain dan kebutuhan aplikasi.",
-    "Develop responsive web pages for different screen sizes and devices.":
-      "Mengembangkan halaman web responsif untuk berbagai ukuran layar dan perangkat.",
-    "Translate UI/UX concepts into functional web interfaces.":
+    "Built responsive pages for different screen sizes and devices.":
+      "Mengembangkan halaman responsif untuk berbagai ukuran layar dan perangkat.",
+    "Turned UI/UX concepts into working web interfaces.":
       "Menerjemahkan konsep UI/UX menjadi antarmuka web yang fungsional.",
-    "Mentored members in game development activities and provided technical guidance related to programming and software development.":
+    "Mentored members in game development and gave technical guidance on programming and software development.":
       "Membimbing anggota dalam kegiatan pengembangan game serta memberikan panduan teknis terkait pemrograman dan pengembangan perangkat lunak.",
-    "Contributed to organizational management, student activities, program planning, coordination, and communication within the Informatics student association.":
-      "Berkontribusi dalam manajemen organisasi, kegiatan mahasiswa, perencanaan program, koordinasi, dan komunikasi di lingkungan himpunan mahasiswa Informatika.",
-    "Assisted students during practical laboratory sessions and provided technical guidance in programming and information technology-related activities.":
+    "Handled organizational management, student activities, program planning, and coordination for the Informatics student association.":
+      "Menangani manajemen organisasi, kegiatan mahasiswa, perencanaan program, dan koordinasi di lingkungan himpunan mahasiswa Informatika.",
+    "Assisted students during laboratory sessions and gave technical guidance on programming and IT coursework.":
       "Membantu mahasiswa selama sesi praktikum laboratorium dan memberikan panduan teknis dalam kegiatan pemrograman dan teknologi informasi.",
-    "Supported student development and regeneration activities, including coordination and implementation of organizational programs.":
-      "Mendukung kegiatan pengembangan dan regenerasi mahasiswa, termasuk koordinasi dan pelaksanaan program organisasi.",
+    "Supported member regeneration and student development, coordinating and running organizational programs.":
+      "Mendukung regenerasi anggota dan pengembangan mahasiswa, termasuk koordinasi dan pelaksanaan program organisasi.",
     "Web Development": "Pengembangan Web",
     "Programming": "Pemrograman",
     "Analytics & Tracking": "Analitik & Pelacakan",
 
     /* ---- Projects ---- */
-    "What I’ve Built": "Yang Telah Saya Bangun",
-    "Core strengths behind my work.": "Kekuatan inti di balik karya saya.",
-    "Ecommerce Technology": "Teknologi E-Commerce",
-    "Contributed to developing Nick Scali Australia's e-commerce website using a headless architecture with Contentful CMS, React PWA, and GraphQL to deliver dynamic, scalable, and seamless shopping experiences.":
-      "Berkontribusi dalam pengembangan situs e-commerce Nick Scali Australia menggunakan arsitektur headless dengan Contentful CMS, React PWA, dan GraphQL untuk menghadirkan pengalaman belanja yang dinamis, skalabel, dan mulus.",
-    "Customized League World's e-commerce website using Shopify, implementing storefront features, product catalog management, shopping experiences, and integrations to support online retail operations.":
-      "Menyesuaikan situs e-commerce League World menggunakan Shopify, mengimplementasikan fitur storefront, manajemen katalog produk, pengalaman belanja, dan integrasi untuk mendukung operasional ritel online.",
-    "Developed and customized MODENA's e-commerce website using Magento 2 and Hyvä Theme, building responsive storefront experiences and optimizing frontend performance and user experience.":
-      "Mengembangkan dan menyesuaikan situs e-commerce MODENA menggunakan Magento 2 dan Hyvä Theme, membangun pengalaman storefront yang responsif serta mengoptimalkan performa frontend dan pengalaman pengguna.",
-    "Developed and maintained Batikkeris' e-commerce PWA storefront using Next.js and headless Magento GraphQL API, implementing catalog, checkout, i18n, offline support, plus Docker/Jenkins multi-environment deployment.":
-      "Mengembangkan dan memelihara storefront PWA e-commerce Batikkeris menggunakan Next.js dan headless Magento GraphQL API, mengimplementasikan katalog, checkout, i18n, dukungan offline, serta deployment multi-lingkungan dengan Docker/Jenkins.",
-    "Contributed to the development and customization of Klamby’s e-commerce platform using Magento 2 with Hyvä Theme, leveraging Tailwind CSS and Alpine.js to build responsive, high-performance storefront experiences.":
-      "Berkontribusi pada pengembangan dan penyesuaian platform e-commerce Klamby menggunakan Magento 2 dengan Hyvä Theme, memanfaatkan Tailwind CSS dan Alpine.js untuk membangun pengalaman storefront yang responsif dan berkinerja tinggi.",
-    "Developed and customized ERHA Store's e-commerce storefront using Magento 2 Luma, leveraging LESS, jQuery, and KnockoutJS to implement responsive interfaces and interactive shopping features.":
-      "Mengembangkan dan menyesuaikan storefront e-commerce ERHA Store menggunakan Magento 2 Luma, memanfaatkan LESS, jQuery, dan KnockoutJS untuk mengimplementasikan antarmuka responsif dan fitur belanja interaktif.",
+    "What I've Built": "Saya Pernah Membuat",
+    "Selected projects and systems I've built or contributed to.":
+      "Proyek dan sistem pilihan yang pernah saya bangun atau terlibat dalam pengembangan.",
+    "Academic Systems": "Sistem Akademik",
+    "Worked on Nick Scali Australia's e-commerce site, built on a headless architecture with Contentful CMS, React PWA, and GraphQL.":
+      "Mengerjakan situs e-commerce Nick Scali Australia yang dibangun dengan arsitektur headless menggunakan Contentful CMS, React PWA, dan GraphQL.",
+    "Customized League World's Shopify storefront, covering storefront features, product catalog management, and third-party integrations.":
+      "Menyesuaikan storefront Shopify League World: fitur storefront, manajemen katalog produk, dan integrasi pihak ketiga.",
+    "Developed and customized MODENA's storefront on Magento 2 with the Hyvä theme, focusing on responsive layouts and frontend performance.":
+      "Mengembangkan dan menyesuaikan storefront MODENA di Magento 2 dengan tema Hyvä, dengan fokus pada tata letak responsif dan performa frontend.",
+    "Built and maintained Batikkeris' PWA storefront with Next.js and a headless Magento GraphQL API, covering catalog, checkout, i18n, offline support, and multi-environment deployment with Docker and Jenkins.":
+      "Membangun dan memelihara storefront PWA Batikkeris dengan Next.js dan headless Magento GraphQL API, mencakup katalog, checkout, i18n, dukungan offline, serta deployment multi-lingkungan dengan Docker dan Jenkins.",
+    "Contributed to Klamby's Magento 2 storefront with the Hyvä theme, using Tailwind CSS and Alpine.js for responsive layouts and fast page delivery.":
+      "Berkontribusi pada storefront Magento 2 Klamby dengan tema Hyvä, menggunakan Tailwind CSS dan Alpine.js untuk tata letak responsif dan halaman yang cepat.",
+    "Developed and customized ERHA Store's Magento 2 Luma storefront, using LESS, jQuery, and KnockoutJS for responsive layouts and interactive shopping features.":
+      "Mengembangkan dan menyesuaikan storefront Magento 2 Luma ERHA Store, menggunakan LESS, jQuery, dan KnockoutJS untuk tata letak responsif dan fitur belanja interaktif.",
     "Visit Site": "Kunjungi Situs",
-    "Academic System": "Sistem Akademik",
-    "Computer Based Test": "Tes Berbasis Komputer",
-    "Computer-based testing platform featuring admin dashboard for exam creation, question bank management, participant registration, and result analytics. Secure exam engine enforces fullscreen, camera proctoring, tab-switch penalties, auto-save, and manual progress saving during timed assessments.":
-      "Platform ujian berbasis komputer dengan dasbor admin untuk pembuatan ujian, manajemen bank soal, registrasi peserta, dan analitik hasil. System ujian yang memiliki tampilan fullscreen, proctoring kamera, penalti saat ganti tab, auto-save, dan simpan manual selama ujian berwaktu.",
-    "More contribution on GitHub": "Kontribusi lain di GitHub",
-    "Academic Information System": "Sistem Informasi Akademik",
-    "SIAKAD multi-role: Superadmin/Admin Faculty manage master data, lecturers, rooms, KRS, KP, thesis, users. Lecturers handle guidance, attendance, LMS, materials, grading, presence, tasks. Students access dashboard, AI advisor, biodata, KHS, transcript, schedule, attendance, tasks, materials, KP, export.":
-      "SIAKAD multi-role: Superadmin/Admin Fakultas kelola master data, dosen, ruangan, KRS, KP, skripsi, user. Dosen handle bimbingan, kehadiran, LMS, materi, penilaian, presensi, tugas. Mahasiswa akses dashboard, AI advisor, biodata, KHS, transkrip, jadwal, presensi, tugas, materi, KP, export.",
-      "Student Admission System": "Sistem Penerimaan Mahasiswa Baru",
-      "PMB system manages new student admissions. Admins configure programs, quotas, verify documents, validate payments, publish announcements, set acceptance status. Students register, fill forms, upload documents, submit payment proofs, track application status, view announcements.":
-      "Sistem PMB mengelola penerimaan mahasiswa baru. Admin mengatur program, kuota, verifikasi dokumen, validasi pembayaran, publikasi pengumuman, menetapkan status diterima. Mahasiswa mendaftar, mengisi formulir, mengunggah dokumen, mengirim bukti pembayaran, melacak status aplikasi, melihat pengumuman.",
-    "Explore More": "Jelajahi Selengkapnya",
+    "Computer-Based Testing (CBT)": "Tes Berbasis Komputer (CBT)",
+    "Computer-based testing platform with an admin dashboard for exam creation, question banks, participant registration, and result analytics. During a timed test the exam engine runs fullscreen, turns on camera proctoring, applies tab-switch penalties, and auto-saves progress.":
+      "Platform ujian berbasis komputer dengan dasbor admin untuk membuat ujian, mengelola bank soal, mendaftarkan peserta, dan menganalisis hasil. Saat ujian berlangsung, mesin ujian berjalan fullscreen, menyalakan proctoring kamera, memberi penalti saat berpindah tab, dan menyimpan progres otomatis.",
+    "More projects on GitHub": "Proyek lain di GitHub",
+    "Academic Information System (SIAKAD)": "Sistem Informasi Akademik (SIAKAD)",
+    "Multi-role academic information system. Faculty admins manage master data, lecturers, rooms, course registration (KRS), internships (KP), theses, and user accounts. Lecturers handle supervision, attendance, LMS content, materials, grading, and assignments. Students get a dashboard, AI advisor, biodata, grade reports (KHS), transcripts, schedules, attendance, assignments, and data exports.":
+      "SIAKAD multi-peran. Admin fakultas mengelola data induk, dosen, ruangan, KRS, kerja praktik, skripsi, dan pengguna. Dosen menangani bimbingan, presensi, LMS, materi, penilaian, dan tugas. Mahasiswa mengakses dasbor, AI advisor, biodata, KHS, transkrip, jadwal, presensi, tugas, materi, kerja praktik, dan ekspor data.",
+    "Student Admission System (PMB)": "Sistem Penerimaan Mahasiswa Baru (PMB)",
+    "Admission system for new students. Admins set up programs and quotas, verify documents, validate payments, publish announcements, and set acceptance status. Applicants register, complete forms, upload documents, submit payment proofs, and track their application status.":
+      "Sistem penerimaan mahasiswa baru. Admin menyiapkan program dan kuota, memverifikasi dokumen, memvalidasi pembayaran, menerbitkan pengumuman, dan menetapkan status kelulusan. Calon mahasiswa mendaftar, mengisi formulir, mengunggah dokumen, mengirim bukti pembayaran, dan memantau status pendaftaran.",
+    "View My GitHub": "Lihat GitHub Saya",
 
     /* ---- Education ---- */
-    "The foundation that got me started.": "Fondasi yang memulai perjalanan saya.",
+    "How it started.": "Fondasi awal karier saya.",
     "Master of Information Technology": "Magister Teknologi Informasi",
-    "Focus: Information Technology, intelligent systems, pervasive computing, and technology research.":
-      "Fokus: Teknologi Informasi, sistem cerdas, pervasive computing, dan penelitian teknologi.",
+    "Focus: intelligent systems, pervasive computing, and applied technology research.":
+      "Fokus: sistem cerdas, komputasi pervasive, dan penelitian teknologi terapan.",
     "Bachelor of Informatics": "Sarjana Informatika",
     "Focus: software engineering, programming, information systems, databases, and web application development.":
       "Fokus: rekayasa perangkat lunak, pemrograman, sistem informasi, basis data, dan pengembangan aplikasi web.",
@@ -206,25 +205,25 @@
     /* ---- Contact / footer ---- */
     "Rifqi Fauzi Rahmadzani. Built with": "Rifqi Fauzi Rahmadzani. Dibuat dengan",
     "and lots of coffee.": "dan banyak kopi.",
-    "I'm currently open to freelance projects or remote roles. If you have an opportunity or just want to say hi — my inbox is always open.":
-      "Saya saat ini terbuka untuk proyek freelance atau peran remote. Jika Anda memiliki peluang atau hanya ingin menyapa — kotak masuk saya selalu terbuka."
+    "I'm open to freelance projects and remote roles. If you have something in mind — or just want to say hi — email is the fastest way to reach me.":
+      "Saya terbuka untuk proyek freelance dan peran remote. Kalau ada peluang atau sekadar ingin menyapa, email adalah cara tercepat menghubungi saya."
   };
 
   /* Blocks that contain markup — keyed semantically, both languages stored. */
   var BLOCKS = {
     en: {
       "hero.sub":
-        '<strong>Software Engineer, Frontend Engineer, and E-Commerce Technology Specialist</strong> — also serving as a <strong>Lecturer</strong>. Interested in building reliable digital products, solving complex engineering problems, developing scalable web applications, and sharing practical technology knowledge through education and mentoring.',
+        '<strong>Software Engineer and Frontend Engineer</strong> working on e-commerce platforms, and a <strong>Lecturer</strong> in informatics. I build and maintain web applications with React, Next.js, Magento 2, and GraphQL, and I teach software engineering alongside that.',
       "about.title":
-        'Turning ideas into <span class="gradient-text">digital products</span>',
+        'Software engineering <span class="gradient-text">and lecturer</span>',
       "about.subtitle":
-        'Passionate about building scalable software, solving complex technical challenges, enhancing user experience, and bridging industry practice with academic knowledge.',
+        'I build web applications and e-commerce platforms, and I teach software engineering. Industry work keeps the teaching current; teaching keeps the fundamentals sharp.',
       "about.p1":
-        'Software Engineer and Lecturer with extensive experience in <strong>web application development, frontend engineering, e-commerce platforms, and software engineering education</strong>. Experienced in building and maintaining modern web applications using <strong>React, Next.js, Magento 2, PWA, GraphQL, Shopify, and various third-party integrations</strong>.',
+        'I build and maintain modern web applications, mostly for e-commerce, using React, Next.js, Magento 2, PWA, GraphQL, Shopify, and the third-party integrations that come with them. I also teach in the Informatics Department.',
       "about.p2":
-        'Strong interest in developing scalable and maintainable software, solving complex technical problems, improving user experience, and integrating business requirements with reliable technical solutions. Experienced in working across the software development lifecycle, from analyzing requirements and designing solutions to implementation, debugging, optimization, deployment, and maintenance.',
+        'Most of my work sits between a business requirement and a working release: understanding the requirement, shaping the technical approach, then carrying it through implementation, debugging, performance work, deployment, and maintenance.',
       "about.p3":
-        'Alongside professional software engineering, actively involved in higher education as a lecturer, combining practical industry experience with academic knowledge in software development, information technology, and computing.',
+        'Alongside industry work, I lecture in higher education and bring day-to-day engineering practice into the classroom.',
       "skills.title":
         'My <span class="gradient-text">toolkit</span>',
       "experience.title":
@@ -234,21 +233,21 @@
       "education.title":
         'My <span class="gradient-text">background</span>',
       "cta.title":
-        'Let\'s build something <span class="gradient-text">great together</span>'
+        'Let\'s <span class="gradient-text">collaborate</span>'
     },
     id: {
       "hero.sub":
-        '<strong>Software Engineer, Frontend Engineer, dan Spesialis Teknologi E-Commerce</strong> — sekaligus menjabat sebagai <strong>Dosen</strong>. Tertarik membangun produk digital yang andal, memecahkan masalah rekayasa yang kompleks, mengembangkan aplikasi web yang skalabel, serta berbagi pengetahuan teknologi praktis melalui pendidikan dan mentoring.',
+        '<strong>Software Engineer dan Frontend Engineer</strong> yang mengerjakan platform e-commerce, sekaligus <strong>Dosen</strong> Informatika. Saya membangun dan memelihara aplikasi web dengan React, Next.js, Magento 2, dan GraphQL, dan mengajar rekayasa perangkat lunak di samping itu.',
       "about.title":
-        'Mengubah ide menjadi <span class="gradient-text">produk digital</span>',
+        'Software engineer <span class="gradient-text">dan dosen</span>',
       "about.subtitle":
-        'Antusias dalam membangun perangkat lunak yang skalabel, menyelesaikan tantangan teknis yang kompleks, meningkatkan pengalaman pengguna, serta menjembatani praktik industri dengan pengetahuan akademis.',
+        'Saya mengembangkan aplikasi web dan platform e-commerce sekaligus mengajar Rekayasa Perangkat Lunak, dengan mengintegrasikan pengalaman industri ke dalam pembelajaran agar tetap relevan dan berlandaskan prinsip-prinsip dasar teknik.',
       "about.p1":
-        'Software Engineer dan Dosen dengan pengalaman luas di bidang <strong>pengembangan aplikasi web, rekayasa frontend, platform e-commerce, dan pendidikan rekayasa perangkat lunak</strong>. Berpengalaman membangun dan memelihara aplikasi web modern menggunakan <strong>React, Next.js, Magento 2, PWA, GraphQL, Shopify, dan berbagai integrasi pihak ketiga</strong>.',
+        'Saya membangun serta memelihara aplikasi web modern, terutama untuk e-commerce, dengan React, Next.js, Magento 2, PWA, GraphQL, Shopify, dan berbagai integrasi pihak ketiga. Selain itu, saya juga mengajar di bidang teknologi informasi',
       "about.p2":
-        'Minat yang kuat dalam mengembangkan perangkat lunak yang skalabel dan mudah dipelihara, memecahkan masalah teknis yang kompleks, meningkatkan pengalaman pengguna, serta mengintegrasikan kebutuhan bisnis dengan solusi teknis yang andal. Berpengalaman bekerja di seluruh siklus pengembangan perangkat lunak, mulai dari analisis kebutuhan dan perancangan solusi hingga implementasi, debugging, optimasi, deployment, dan pemeliharaan.',
+        'Sebagian besar pekerjaan saya berada di antara kebutuhan bisnis dan rilis yang berjalan: memahami kebutuhan, menyusun pendekatan teknis, lalu mengawalnya sampai implementasi, debugging, optimasi performa, deployment, dan pemeliharaan.',
       "about.p3":
-        'Di samping pekerjaan sebagai software engineer, aktif terlibat dalam pendidikan tinggi sebagai dosen, memadukan pengalaman industri praktis dengan pengetahuan akademik di bidang pengembangan perangkat lunak, teknologi informasi, dan informatika.',
+        'Di samping pekerjaan industri, saya mengajar di perguruan tinggi dan membawa praktik engineering sehari-hari ke dalam kelas.',
       "skills.title":
         '<span class="gradient-text">Toolkit</span> andalan saya',
       "experience.title":
@@ -258,7 +257,7 @@
       "education.title":
         '<span class="gradient-text">Latar belakang</span> saya',
       "cta.title":
-        'Mari wujudkan sesuatu yang <span class="gradient-text">hebat bersama</span>'
+        'Mari <span class="gradient-text">berkolaborasi</span>'
     }
   };
 

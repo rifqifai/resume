@@ -704,7 +704,7 @@
     images.forEach(function (img) {
       img.setAttribute("role", "button");
       img.setAttribute("tabindex", "0");
-      img.style.cursor = "pointer";
+      img.style.cursor = "zoom-in";
       img.addEventListener("click", function () {
         open(img);
       });
