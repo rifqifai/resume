@@ -209,13 +209,13 @@
   var BLOCKS = {
     en: {
       "hero.sub":
-        '<strong>Software Engineer and Frontend Engineer</strong> who also teaches as a <strong>Lecturer</strong> in informatics. I build and maintain e-commerce platforms and academic systems, working mainly in React, Next.js, Magento 2, and GraphQL.',
+        '<strong>Software Engineer and Frontend Engineer</strong> who also teaches as a <strong>Lecturer</strong> in informatics. I build and maintain e-commerce platforms and academic systems, working mainly in React, Next.js, Laravel, Magento 2, and GraphQL.',
       "about.title":
         'Software engineering <span class="gradient-text">and lecturer</span>',
       "about.subtitle":
         'I build web applications across e-commerce and academic systems, and I teach software engineering. Industry work keeps the teaching current; teaching keeps the fundamentals sharp.',
       "about.p1":
-        'I build and maintain modern web applications in two separate areas — e-commerce platforms and academic systems — using React, Next.js, Magento 2, PWA, GraphQL, and Shopify, along with the third-party services each one depends on. I also teach in the Informatics Department.',
+        'I build and maintain modern web applications in two separate areas — e-commerce platforms and academic systems — using React, Next.js, Laravel, Magento 2, PWA, GraphQL, and Shopify, along with the third-party services each one depends on. I also teach in the Informatics Department.',
       "about.p2":
         'Most of my work sits between a business requirement and a working release: understanding the requirement, shaping the technical approach, then carrying it through implementation, debugging, performance work, deployment, and maintenance.',
       "about.p3":
@@ -233,13 +233,13 @@
     },
     id: {
       "hero.sub":
-        '<strong>Software Engineer dan Frontend Engineer</strong> yang juga mengajar sebagai <strong>Dosen</strong> Informatika. Saya membangun dan memelihara platform e-commerce dan sistem akademik, terutama dengan React, Next.js, Magento 2, dan GraphQL.',
+        '<strong>Software Engineer dan Frontend Engineer</strong> yang juga mengajar sebagai <strong>Dosen</strong> Informatika. Saya membangun dan memelihara platform e-commerce dan sistem akademik, terutama dengan React, Next.js, Laravel, Magento 2, dan GraphQL.',
       "about.title":
         'Software engineer <span class="gradient-text">dan dosen</span>',
       "about.subtitle":
         'Saya mengembangkan aplikasi web — platform e-commerce maupun sistem akademik — sekaligus mengajar Rekayasa Perangkat Lunak, dengan mengintegrasikan pengalaman industri ke dalam pembelajaran agar tetap relevan dan berlandaskan prinsip-prinsip dasar teknik.',
       "about.p1":
-        'Saya membangun serta memelihara aplikasi web modern di dua bidang yang terpisah — platform e-commerce dan sistem akademik — dengan React, Next.js, Magento 2, PWA, GraphQL, dan Shopify, serta layanan pihak ketiga yang dibutuhkan masing-masing sistem. Selain itu, saya juga mengajar di bidang teknologi informasi.',
+        'Saya membangun serta memelihara aplikasi web modern di dua bidang yang terpisah — platform e-commerce dan sistem akademik — dengan React, Next.js, Laravel, Magento 2, PWA, GraphQL, dan Shopify, serta layanan pihak ketiga yang dibutuhkan masing-masing sistem. Selain itu, saya juga mengajar di bidang teknologi informasi.',
       "about.p2":
         'Sebagian besar pekerjaan saya berada di antara kebutuhan bisnis dan rilis yang berjalan: memahami kebutuhan, menyusun pendekatan teknis, lalu mengawalnya sampai implementasi, debugging, optimasi performa, deployment, dan pemeliharaan.',
       "about.p3":
