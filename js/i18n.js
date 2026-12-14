@@ -217,7 +217,7 @@
   var BLOCKS = {
     en: {
       "hero.sub":
-        '<strong>Software Engineer and Frontend Engineer</strong> who also teaches as a <strong>Lecturer</strong> in informatics. I build and maintain web appications such as e-commerce platforms and academic systems, working mainly in React, Next.js, Laravel, Magento 2, and GraphQL.',
+        '<strong>Software Engineer and Frontend Engineer</strong> who also teaches as a <strong>Lecturer</strong> in Informatics. I build and maintain web appications such as e-commerce platforms and academic systems, working mainly in React, Next.js, Laravel, Magento 2, and GraphQL.',
       "about.title":
         'Software engineering <span class="gradient-text">and lecturer</span>',
       // "about.subtitle":
