@@ -49,7 +49,7 @@
         <li><a class="nav-link" href="#education">Education</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
         <li class="nav-cta">
-          <a class="btn btn-primary btn-sm btn-resume" href="https://drive.google.com/file/d/1FlwRL9ilhJ3NY1xps5HfIJmVElnHA5LG/view?usp=drive_link" target="_blank">Download CV</a>
+          <button class="btn btn-primary btn-sm btn-resume btn-cv-open" type="button" aria-haspopup="dialog">Download CV</button>
         </li>
         <li class="nav-more" aria-label="More navigation items" data-i18n-aria>
           <button class="nav-more-trigger" aria-expanded="false" aria-haspopup="true">
@@ -80,7 +80,7 @@
           <button type="button" data-lang-set="en" aria-label="English (EN)">EN</button>
           <button type="button" data-lang-set="id" aria-label="Bahasa Indonesia (ID)">ID</button>
         </div>
-        <a class="btn btn-primary btn-sm btn-resume" href="https://drive.google.com/file/d/1FlwRL9ilhJ3NY1xps5HfIJmVElnHA5LG/view?usp=drive_link" target="_blank">Download CV</a>
+        <button class="btn btn-primary btn-sm btn-resume btn-cv-open" type="button" aria-haspopup="dialog">Download CV</button>
         <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
@@ -573,7 +573,7 @@
             <p class="cta-sub">I'm open to freelance projects and remote roles. If you have something in mind — or just want to say hi — email is the fastest way to reach me.</p>
             <div class="cta-actions">
               <a class="btn btn-primary btn-lg" href="mailto:rifqifai@gmail.com">rifqifai@gmail.com</a>
-              <a class="btn btn-ghost btn-lg" href="https://drive.google.com/file/d/1FlwRL9ilhJ3NY1xps5HfIJmVElnHA5LG/view?usp=drive_link" target="_blank">Download CV<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span></a>
+              <button class="btn btn-ghost btn-lg btn-cv-open" type="button" aria-haspopup="dialog">Download CV<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span></button>
             </div>
             <ul class="cta-socials" aria-label="Social links" data-i18n-aria>
               <li><a href="https://github.com/rifqifai" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.66.41.35.77 1.04.77 2.1v3.11c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="sr-only">GitHub</span></a></li>
@@ -597,6 +597,41 @@
       </ul>
     </div>
   </footer>
+
+  <!-- ============ CV PREVIEW MODAL ============ -->
+  <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" aria-hidden="true">
+    <div class="cv-modal-panel" role="document">
+      <header class="cv-modal-head">
+        <div class="cv-modal-heading">
+          <span class="cv-modal-eyebrow">Curriculum Vitae</span>
+          <h2 class="cv-modal-title" id="cvModalTitle">Rifqi Fauzi Rahmadzani</h2>
+        </div>
+        <button class="cv-modal-close" type="button" aria-label="Close CV preview" data-i18n-aria>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="cv-modal-toolbar">
+        <div class="cv-lang-toggle" id="cvLangToggle" role="group" aria-label="CV language" data-i18n-aria>
+          <button type="button" data-cv-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-cv-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <a class="btn btn-primary btn-sm cv-modal-download" href="file/CV_Rifqi_Fauzi_R-%5BEN%5D.pdf" download="CV_Rifqi_Fauzi_R-[EN].pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          <span>Download</span>
+        </a>
+      </div>
+
+      <div class="cv-modal-body">
+        <iframe class="cv-modal-frame" title="CV preview" data-no-i18n></iframe>
+      </div>
+
+      <footer class="cv-modal-foot">
+        <p>PDF preview may vary by browser. If it does not appear, open it in a new tab.</p>
+        <a class="cv-modal-open-tab" href="file/CV_Rifqi_Fauzi_R-%5BEN%5D.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      </footer>
+    </div>
+  </div>
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>

@@ -724,4 +724,161 @@
       if (e.key === "Escape") close();
     });
   })();
+
+  /* ---------- CV preview modal ----------
+     Renders the CV PDF inline instead of sending visitors to Google Drive.
+     The language switch swaps the preview and the download target without
+     closing the modal. */
+  (function initCvModal() {
+    var modal = document.getElementById("cvModal");
+    if (!modal) return;
+
+    var panel = modal.querySelector(".cv-modal-panel");
+    var frame = modal.querySelector(".cv-modal-frame");
+    var downloadLink = modal.querySelector(".cv-modal-download");
+    var openLink = modal.querySelector(".cv-modal-open-tab");
+    var closeBtn = modal.querySelector(".cv-modal-close");
+    var langButtons = Array.prototype.slice.call(
+      modal.querySelectorAll("[data-cv-lang]")
+    );
+
+    var FILES = {
+      en: {
+        path: "file/CV_Rifqi_Fauzi_R-%5BEN%5D.pdf",
+        name: "CV_Rifqi_Fauzi_R-[EN].pdf"
+      },
+      id: {
+        path: "file/CV_Rifqi_Fauzi_R-%5BID%5D.pdf",
+        name: "CV_Rifqi_Fauzi_R-[ID].pdf"
+      }
+    };
+
+    var currentLang = "en";
+    var userPickedLang = false;
+    var lastFocus = null;
+
+    function setCvLang(next, loadPreview) {
+      var code = FILES[next] ? next : "en";
+      var file = FILES[code];
+      currentLang = code;
+
+      // Re-assigning src re-renders the PDF in place, no close/reopen needed.
+      if (frame && loadPreview !== false) {
+        frame.setAttribute(
+          "src",
+          file.path + "#view=FitH&toolbar=0&navpanes=0"
+        );
+        frame.setAttribute(
+          "title",
+          tr("CV preview") + " — " + code.toUpperCase()
+        );
+      }
+
+      if (downloadLink) {
+        downloadLink.setAttribute("href", file.path);
+        downloadLink.setAttribute("download", file.name);
+      }
+      if (openLink) openLink.setAttribute("href", file.path);
+
+      langButtons.forEach(function (btn) {
+        var on = btn.getAttribute("data-cv-lang") === code;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function focusableEls() {
+      return Array.prototype.slice
+        .call(
+          panel.querySelectorAll(
+            'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+          )
+        )
+        .filter(function (el) {
+          return el === frame || el.offsetWidth > 0 || el.offsetHeight > 0;
+        });
+    }
+
+    function openModal(trigger) {
+      lastFocus = trigger || document.activeElement;
+      closeMenu();
+      setCvLang(
+        userPickedLang ? currentLang : (window.I18N ? window.I18N.lang : "en")
+      );
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("cv-modal-open");
+      window.requestAnimationFrame(function () {
+        if (closeBtn) closeBtn.focus();
+      });
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("cv-modal-open");
+      // Release the embedded viewer once the dialog is dismissed.
+      if (frame) frame.setAttribute("src", "about:blank");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      lastFocus = null;
+    }
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest ? e.target.closest(".btn-cv-open") : null;
+      if (!trigger) return;
+      e.preventDefault();
+      openModal(trigger);
+    });
+
+    langButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        userPickedLang = true;
+        setCvLang(btn.getAttribute("data-cv-lang"));
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      var els = focusableEls();
+      if (!els.length) return;
+      var first = els[0];
+      var last = els[els.length - 1];
+
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === frame)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    if (window.I18N) {
+      window.I18N.onChange(function (lang) {
+        if (frame) {
+          frame.setAttribute(
+            "title",
+            tr("CV preview") + " — " + currentLang.toUpperCase()
+          );
+        }
+        // Follow the site language until the visitor picks one in the modal.
+        if (!userPickedLang) {
+          setCvLang(lang, modal.classList.contains("open"));
+        }
+      });
+    }
+  })();
 })();
