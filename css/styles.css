@@ -663,7 +663,8 @@ button { font-family: inherit; }
 }
 .blob-3 {
   width: 380px; height: 380px;
-  left: 30%; bottom: -140px;
+  left: 50%; bottom: -140px;
+  translate: -50% 0;
   background: radial-gradient(circle at 50% 50%, var(--grad-4), var(--grad-2) 70%);
   opacity: .4;
   animation-delay: -14s;
