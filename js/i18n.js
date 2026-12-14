@@ -54,7 +54,7 @@
     "Home": "Beranda",
 
     /* ---- Hero ---- */
-    "Open to freelance and remote work": "Terbuka untuk proyek freelance dan remote",
+    "Open to freelance and remote work": "Terbuka proyek freelance dan remote",
     "Practitioner": "Praktisi",
     "Academic": "Akademisi",
     "Hi, I'm": "Halo, saya",
