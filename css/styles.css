@@ -552,8 +552,8 @@ button { font-family: inherit; }
 .lang-toggle {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: 0;
+  padding: 0;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--surface);
@@ -569,8 +569,8 @@ button { font-family: inherit; }
   appearance: none;
   border: 0;
   background: transparent;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   color: var(--text);
   opacity: .55;
   font: inherit;
@@ -1330,7 +1330,7 @@ body.lightbox-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--grad-2);
 }
-.edu-body h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.edu-body h3 { font-size: 1.2rem; margin: 7px 0; }
 .edu-note { color: var(--text-mute); font-size: .86rem; margin-bottom: 10px; }
 .edu-body > p { color: var(--text-soft); font-size: .93rem; }
 .edu-list { display: grid; gap: 8px; }
