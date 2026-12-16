@@ -659,12 +659,16 @@
   })();
 
   /* ---------- Project image lightbox ----------
-     Clicking a project screenshot opens it in a full-screen popup. */
+     Clicking a project screenshot opens it in a full-screen popup.
+     A src ending with "/" is treated as a folder gallery: images are read
+     from <folder>/images.json, falling back to a server directory listing. */
   (function initImageLightbox() {
     var images = Array.prototype.slice.call(
       document.querySelectorAll(".project-media-img")
     );
     if (!images.length) return;
+
+    var IMAGE_RE = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
 
     var box = document.createElement("div");
     box.className = "image-lightbox";
@@ -672,27 +676,359 @@
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-hidden", "true");
     box.innerHTML =
-      '<button class="image-lightbox-close" type="button" aria-label="Close image preview">' +
+      '<button class="image-lightbox-close" type="button" aria-label="Close image preview" data-i18n-aria="Close image preview">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
-      '<img class="image-lightbox-img" alt="" />';
+      '<button class="image-lightbox-nav image-lightbox-prev" type="button" aria-label="Previous image" data-i18n-aria="Previous image" hidden>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m15 18-6-6 6-6"/></svg></button>' +
+      '<img class="image-lightbox-img" alt="" />' +
+      '<button class="image-lightbox-nav image-lightbox-next" type="button" aria-label="Next image" data-i18n-aria="Next image" hidden>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="m9 18 6-6-6-6"/></svg></button>' +
+      '<div class="image-lightbox-thumbs" role="group" aria-label="Image thumbnails" data-i18n-aria="Image thumbnails" hidden></div>';
     document.body.appendChild(box);
 
     var boxImg = box.querySelector(".image-lightbox-img");
     var closeBtn = box.querySelector(".image-lightbox-close");
+    var prevBtn = box.querySelector(".image-lightbox-prev");
+    var nextBtn = box.querySelector(".image-lightbox-next");
+    var thumbs = box.querySelector(".image-lightbox-thumbs");
+    var thumbButtons = [];
     var lastFocus = null;
+    var galleryItems = [];
+    var currentIndex = 0;
+    var openToken = 0;
+    var folderCache = {};
 
-    function open(img) {
-      lastFocus = document.activeElement;
-      boxImg.src = img.currentSrc || img.src;
-      boxImg.alt = img.alt || "";
+    function toAbsolute(src) {
+      try {
+        return new URL(src, document.baseURI).href;
+      } catch (e) {
+        return src;
+      }
+    }
+
+    function isFolderSrc(src) {
+      return typeof src === "string" && /\/$/.test(src.split(/[?#]/)[0]);
+    }
+
+    function fallbackSrc(folder) {
+      return folder.replace(/\/+$/, "") + ".jpg";
+    }
+
+    function parseManifest(data, folderUrl) {
+      var list = Array.isArray(data)
+        ? data
+        : data && (data.images || data.files || data.gallery);
+      if (!Array.isArray(list)) return [];
+      var items = [];
+      list.forEach(function (entry) {
+        var name =
+          typeof entry === "string"
+            ? entry
+            : entry && (entry.src || entry.file || entry.name);
+        if (!name) return;
+        var pathPart = String(name).split(/[?#]/)[0];
+        if (!IMAGE_RE.test(pathPart)) return;
+        try {
+          items.push({
+            src: new URL(String(name), folderUrl).href,
+            alt:
+              typeof entry === "object" && entry.alt ? String(entry.alt) : ""
+          });
+        } catch (e) {}
+      });
+      return items;
+    }
+
+    function parseListing(html, folderUrl) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var anchors = doc.querySelectorAll("a[href]");
+      var names = [];
+      var seen = {};
+      Array.prototype.forEach.call(anchors, function (a) {
+        var href = a.getAttribute("href") || "";
+        if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(href)) return;
+        var clean = href.split(/[?#]/)[0];
+        try {
+          clean = decodeURIComponent(clean);
+        } catch (e) {}
+        if (!clean || clean.charAt(0) === "/" || clean.indexOf("/") !== -1)
+          return;
+        if (clean === "." || clean === ".." || !IMAGE_RE.test(clean)) return;
+        if (seen[clean]) return;
+        seen[clean] = true;
+        names.push(clean);
+      });
+      names.sort(function (a, b) {
+        return a.localeCompare(b, undefined, {
+          numeric: true,
+          sensitivity: "base"
+        });
+      });
+      return names.map(function (name) {
+        try {
+          return { src: new URL(name, folderUrl).href, alt: "" };
+        } catch (e) {
+          return null;
+        }
+      }).filter(Boolean);
+    }
+
+    function fetchManifest(folderUrl) {
+      return fetch(new URL("images.json", folderUrl).href, {
+        cache: "no-cache"
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("No manifest");
+          return res.json();
+        })
+        .then(function (data) {
+          var items = parseManifest(data, folderUrl);
+          if (!items.length) throw new Error("Empty manifest");
+          return items;
+        });
+    }
+
+    function fetchListing(folderUrl) {
+      return fetch(folderUrl, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("No listing");
+          return res.text();
+        })
+        .then(function (html) {
+          var items = parseListing(html, folderUrl);
+          if (!items.length) throw new Error("Empty listing");
+          return items;
+        });
+    }
+
+    function findScriptManifest(folderKey, folderUrl) {
+      var map = window.PROJECT_GALLERIES;
+      if (!map) return null;
+      if (map[folderKey]) return map[folderKey];
+      for (var key in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, key)) continue;
+        var keyUrl = toAbsolute(key);
+        if (keyUrl.charAt(keyUrl.length - 1) !== "/") keyUrl += "/";
+        if (keyUrl === folderUrl) return map[key];
+      }
+      return null;
+    }
+
+    function loadScriptManifest(folderUrl, folderKey) {
+      return new Promise(function (resolve, reject) {
+        function resolveFromMap() {
+          var data = findScriptManifest(folderKey, folderUrl);
+          if (!data) return null;
+          var items = parseManifest(data, folderUrl);
+          return items.length ? items : null;
+        }
+
+        var existing = resolveFromMap();
+        if (existing) {
+          resolve(existing);
+          return;
+        }
+
+        var script = document.createElement("script");
+        script.async = true;
+        try {
+          script.src = new URL("images.js", folderUrl).href;
+        } catch (e) {
+          reject(e);
+          return;
+        }
+        script.onload = function () {
+          var items = resolveFromMap();
+          if (items) resolve(items);
+          else reject(new Error("Empty script manifest"));
+        };
+        script.onerror = function () {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          reject(new Error("No script manifest"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function galleryForFolder(folder) {
+      if (!folderCache[folder]) {
+        var folderUrl = toAbsolute(folder);
+        if (folderUrl.charAt(folderUrl.length - 1) !== "/") folderUrl += "/";
+        if (window.location.protocol === "file:") {
+          folderCache[folder] = loadScriptManifest(folderUrl, folder);
+        } else {
+          folderCache[folder] = fetchManifest(folderUrl)
+            .catch(function () {
+              return fetchListing(folderUrl);
+            })
+            .catch(function () {
+              return loadScriptManifest(folderUrl, folder);
+            });
+        }
+      }
+      return folderCache[folder];
+    }
+
+    function thumbLabel(index) {
+      return tr("Image {current} of {total}")
+        .replace("{current}", index + 1)
+        .replace("{total}", galleryItems.length);
+    }
+
+    function buildThumbs() {
+      thumbs.innerHTML = "";
+      thumbButtons = [];
+      if (galleryItems.length <= 1) return;
+      galleryItems.forEach(function (item, index) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "image-lightbox-thumb";
+        btn.setAttribute("aria-label", thumbLabel(index));
+        var img = document.createElement("img");
+        img.src = item.src;
+        img.alt = "";
+        img.decoding = "async";
+        img.draggable = false;
+        btn.appendChild(img);
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          goTo(index);
+        });
+        thumbs.appendChild(btn);
+        thumbButtons.push(btn);
+      });
+    }
+
+    function centerActiveThumb() {
+      var btn = thumbButtons[currentIndex];
+      if (!btn || thumbs.scrollWidth <= thumbs.clientWidth) return;
+      var btnRect = btn.getBoundingClientRect();
+      var wrapRect = thumbs.getBoundingClientRect();
+      var target =
+        thumbs.scrollLeft +
+        (btnRect.left - wrapRect.left) -
+        (thumbs.clientWidth - btnRect.width) / 2;
+      if (typeof thumbs.scrollTo === "function") {
+        thumbs.scrollTo({
+          left: Math.max(0, target),
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      } else {
+        thumbs.scrollLeft = Math.max(0, target);
+      }
+    }
+
+    function updateThumbs() {
+      thumbButtons.forEach(function (btn, index) {
+        var active = index === currentIndex;
+        btn.classList.toggle("is-active", active);
+        if (active) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+        btn.setAttribute("aria-label", thumbLabel(index));
+      });
+      centerActiveThumb();
+    }
+
+    function render() {
+      var item = galleryItems[currentIndex];
+      if (!item) return;
+      boxImg.src = item.src;
+      boxImg.alt = item.alt || "";
+      var isGallery = galleryItems.length > 1;
+      box.classList.toggle("is-gallery", isGallery);
+      prevBtn.hidden = !isGallery;
+      nextBtn.hidden = !isGallery;
+      thumbs.hidden = !isGallery;
+      if (isGallery) {
+        updateThumbs();
+        preloadNeighbors();
+      }
+    }
+
+    function preloadNeighbors() {
+      if (galleryItems.length <= 1) return;
+      [currentIndex - 1, currentIndex + 1].forEach(function (near) {
+        var item =
+          galleryItems[(near + galleryItems.length) % galleryItems.length];
+        if (!item || item.preloaded) return;
+        item.preloaded = true;
+        var pre = new Image();
+        pre.src = item.src;
+      });
+    }
+
+    function goTo(index) {
+      if (!galleryItems.length) return;
+      currentIndex =
+        ((index % galleryItems.length) + galleryItems.length) %
+        galleryItems.length;
+      render();
+    }
+
+    function step(delta) {
+      if (galleryItems.length <= 1) return;
+      goTo(currentIndex + delta);
+    }
+
+    function openGallery(items, index) {
+      galleryItems = items;
+      currentIndex = index || 0;
+      buildThumbs();
+      render();
       box.classList.add("open");
       box.setAttribute("aria-hidden", "false");
       document.body.classList.add("lightbox-open");
       closeBtn.focus();
     }
 
+    function openEntry(entry) {
+      var token = ++openToken;
+      lastFocus = document.activeElement;
+      var img = entry.el;
+      var fallbackAlt = img.alt || "";
+
+      if (!entry.folder) {
+        openGallery(
+          [{ src: img.currentSrc || img.src, alt: fallbackAlt }],
+          0
+        );
+        return;
+      }
+
+      var ready = entry.items
+        ? Promise.resolve(entry.items)
+        : galleryForFolder(entry.folder);
+      ready
+        .then(function (items) {
+          if (token !== openToken) return;
+          entry.items = items;
+          if (!items.length) throw new Error("Empty gallery");
+          openGallery(
+            items.map(function (item) {
+              return { src: item.src, alt: item.alt || fallbackAlt };
+            }),
+            0
+          );
+        })
+        .catch(function () {
+          if (token !== openToken) return;
+          openGallery(
+            [
+              {
+                src: toAbsolute(fallbackSrc(entry.folder)),
+                alt: fallbackAlt
+              }
+            ],
+            0
+          );
+        });
+    }
+
     function close() {
+      openToken++;
       if (!box.classList.contains("open")) return;
       box.classList.remove("open");
       box.setAttribute("aria-hidden", "true");
@@ -701,28 +1037,76 @@
       lastFocus = null;
     }
 
-    images.forEach(function (img) {
+    var entries = images.map(function (img) {
+      var raw = img.getAttribute("src") || "";
+      var folder = isFolderSrc(raw) ? raw : null;
+      var entry = { el: img, folder: folder, items: null };
+
+      if (folder) {
+        galleryForFolder(folder)
+          .then(function (items) {
+            entry.items = items;
+            img.src = items.length ? items[0].src : fallbackSrc(folder);
+          })
+          .catch(function () {
+            img.src = fallbackSrc(folder);
+          });
+      }
+      return entry;
+    });
+
+    entries.forEach(function (entry) {
+      var img = entry.el;
       img.setAttribute("role", "button");
       img.setAttribute("tabindex", "0");
       img.style.cursor = "zoom-in";
       img.addEventListener("click", function () {
-        open(img);
+        openEntry(entry);
       });
       img.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
           e.preventDefault();
-          open(img);
+          openEntry(entry);
         }
       });
     });
 
     closeBtn.addEventListener("click", close);
+    prevBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      step(-1);
+    });
+    nextBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      step(1);
+    });
     box.addEventListener("click", function (e) {
       if (e.target === box) close();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
+      if (!box.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        step(1);
+      }
     });
+
+    if (window.I18N) {
+      window.I18N.onChange(function () {
+        if (box.classList.contains("open") && galleryItems.length > 1) {
+          thumbButtons.forEach(function (btn, index) {
+            btn.setAttribute("aria-label", thumbLabel(index));
+          });
+        }
+      });
+    }
   })();
 
   /* ---------- CV preview modal ----------
