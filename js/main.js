@@ -170,8 +170,8 @@
       ? window.I18N.phrases()
       : [
           "Software Engineer",
-          "Frontend Engineer",
-          "Web & E-Commerce Technology",
+          "Full-Stack Web Developer",
+          "E-Commerce Technology",
           "Lecturer"
         ];
     var phraseIndex = 0;

@@ -46,8 +46,8 @@
     "Career highlights": "Sorotan karier",
     "Social links": "Tautan sosial",
     "RF RifqiFai — Rifqi Fauzi Rahmadzani, home": "RF RifqiFai — Rifqi Fauzi Rahmadzani, beranda",
-    "Rifqi Fauzi Rahmadzani — Software Engineer & Frontend Specialist":
-      "Rifqi Fauzi Rahmadzani — Software Engineer & Spesialis Frontend",
+    "Rifqi Fauzi Rahmadzani — Software Engineer & Lecturer":
+      "Rifqi Fauzi Rahmadzani — Software Engineer & Dosen",
 
     /* ---- Nav ---- */
     "About": "Tentang",
@@ -68,58 +68,30 @@
     "Years experience": "Tahun pengalaman",
     "Companies & institutions": "Perusahaan & institusi",
     "Core skill areas": "Bidang keahlian inti",
-    "Software Engineer · Frontend Engineer · Web Application Development · Lecturer":
-      "Software Engineer · Frontend Engineer · Pengembangan Aplikasi Web · Dosen",
+    "Software Engineer · Full-Stack Web Developer · E-Commerce Technology · Lecturer":
+      "Software Engineer · Full-Stack Web Developer · Teknologi E-Commerce · Dosen",
 
     /* ---- About ---- */
     "About me": "Tentang saya",
     "Based in": "Berdomisili di",
     "Role": "Peran",
-    "Software Engineer · Frontend Engineer · Lecturer":
-      "Software Engineer · Frontend Engineer · Dosen",
+    "Software Engineer · Full-Stack Web Developer · Lecturer":
+      "Software Engineer · Full-Stack Web Developer · Dosen",
 
     /* ---- Skills ---- */
-    "The areas I work across: software engineering, frontend and PWA, e-commerce, integration and analytics, data, and teaching.":
-      "Bidang yang saya tekuni: rekayasa perangkat lunak, frontend dan PWA, e-commerce, integrasi dan analitik, data, serta pengajaran.",
+    "The tools I use across full-stack web development, e-commerce, ERP, POS, integration, and data.":
+      "Tools yang saya gunakan untuk pengembangan web full-stack, e-commerce, ERP, POS, integrasi, dan data.",
+    "Backend, API, and full-stack web development.":
+      "Pengembangan backend, API, dan aplikasi web full-stack.",
     "Software Engineering": "Rekayasa Perangkat Lunak",
-    "Web Application Development": "Pengembangan Aplikasi Web",
-    "Web Application Development": "Pengembangan Aplikasi Web",
-    "API & GraphQL Integration": "Integrasi API & GraphQL",
-    "Debugging & Performance Optimization": "Debugging & Optimasi Performa",
-    "Technical Problem Solving": "Pemecahan Masalah Teknis",
-    "Code Maintenance & Refactoring": "Pemeliharaan & Refactoring Kode",
-    "Git & Collaborative Development": "Git & Pengembangan Kolaboratif",
-    "Responsive Web Design": "Desain Web Responsif",
-    "Progressive Web Application (PWA)": "Aplikasi Web Progresif (PWA)",
-    "State Management": "Manajemen State",
-    "Server-Side Rendering & Hydration": "Rendering Sisi Server & Hydration",
-    "Component-Based Development": "Pengembangan Berbasis Komponen",
     "E-Commerce Technology": "Teknologi E-Commerce",
-    "Checkout & Payment Integration": "Integrasi Checkout & Pembayaran",
-    "Product & Catalog Experience": "Pengalaman Produk & Katalog",
-    "CMS & Content Integration": "Integrasi CMS & Konten",
-    "Third-Party Service Integration": "Integrasi Layanan Pihak Ketiga",
     "Integration & Analytics": "Integrasi & Analitik",
-    "Marketing & Customer Event Tracking": "Pelacakan Event Marketing & Pelanggan",
-    "Payment Gateway Integration": "Integrasi Payment Gateway",
-    "External API Integration": "Integrasi API Eksternal",
-    "Data & Technology": "Data & Teknologi",
-    "Data Engineering, Data Analysis, Database Management":
-      "Data Engineering, Analisis Data, Manajemen Database",
-    "Data Engineering": "Rekayasa Data",
-    "Data Analysis": "Analisis Data",
-    "Database Management": "Manajemen Database",
-    "Search Technology": "Teknologi Pencarian",
-    "Basic Machine Learning & NLP": "Machine Learning & NLP Dasar",
-    "Documentation, Testing & Teaching": "Dokumentasi, Pengujian & Pengajaran",
-    "Technical Documentation, System Analysis, Software Testing":
-      "Dokumentasi Teknis, Analisis Sistem, Pengujian Perangkat Lunak",
-    "Technical Documentation": "Dokumentasi Teknis",
+    "Data & Search": "Data & Pencarian",
+    "Tools & Workflow": "Tools & Alur Kerja",
+    "Version control, deployment, and package management.":
+      "Kontrol versi, deployment, dan manajemen paket.",
     "System Analysis": "Analisis Sistem",
     "Software Testing": "Pengujian Perangkat Lunak",
-    "Academic Teaching": "Pengajaran Akademik",
-    "Mentoring": "Pembimbingan",
-    "Team Collaboration": "Kolaborasi Tim",
 
     /* ---- Experience ---- */
     "Professional roles, plus organizational and community involvement.":
@@ -130,12 +102,12 @@
     "Vice Chairman": "Wakil Ketua",
     "Laboratory Assistant": "Asisten Laboratorium",
     "Regeneration Staff": "Staf Regenerasi",
-    "Build and maintain e-commerce frontend applications with React, Next.js, and PWA.":
-      "Membangun dan memelihara aplikasi frontend e-commerce dengan React, Next.js, dan PWA.",
-    "Build frontend features and connect them to backend services through GraphQL, APIs, Magento 2, CMS, payment gateways, and third-party systems.":
-      "Membangun fitur frontend dan menghubungkannya ke layanan backend melalui GraphQL, API, Magento 2, CMS, payment gateway, dan sistem pihak ketiga.",
-    "Debug frontend, API, rendering, hydration, and integration issues down to root cause.":
-      "Menelusuri isu frontend, API, rendering, hydration, dan integrasi sampai ke akar masalahnya.",
+    "Build and maintain e-commerce web applications with React, Next.js, and PWA.":
+      "Membangun dan memelihara aplikasi web e-commerce dengan React, Next.js, dan PWA.",
+    "Build application features and connect them to backend services through GraphQL, APIs, Magento 2, CMS, payment gateways, and third-party systems.":
+      "Membangun fitur aplikasi dan menghubungkannya ke layanan backend melalui GraphQL, API, Magento 2, CMS, payment gateway, dan sistem pihak ketiga.",
+    "Debug application, API, rendering, and integration issues down to root cause.":
+      "Menelusuri isu aplikasi, API, rendering, dan integrasi sampai ke akar masalahnya.",
     "Improve application performance while working with cross-functional teams through Git workflows, code reviews, and release management.":
       "Meningkatkan performa aplikasi, berkolaborasi dengan tim lintas fungsi melalui alur kerja Git, code review, dan manajemen rilis.",
     "Teach information technology and software development courses and practical sessions, tying academic concepts to industry practice.":
@@ -144,8 +116,8 @@
       "Menyusun materi kuliah, tugas, dan latihan berbasis proyek, serta membimbing mahasiswa dalam pemrograman, desain sistem, dan pengembangan aplikasi.",
     "Contribute to academic research and scientific writing, and publish scholarly articles.":
       "Terlibat dalam penelitian akademik dan penulisan ilmiah, termasuk menyusun dan menerbitkan artikel.",
-    "Developed and maintained web applications and e-commerce solutions, building reusable frontend components from business and technical requirements.":
-      "Mengembangkan dan memelihara aplikasi web serta solusi e-commerce, membangun komponen frontend yang dapat digunakan kembali berdasarkan kebutuhan bisnis dan teknis.",
+    "Developed and maintained web applications and e-commerce solutions, building reusable components from business and technical requirements.":
+      "Mengembangkan dan memelihara aplikasi web serta solusi e-commerce, membangun komponen yang dapat digunakan kembali berdasarkan kebutuhan bisnis dan teknis.",
     "Implemented and customized Magento 2 features, integrating applications with backend services, GraphQL, APIs, CMS, payment systems, and third-party platforms.":
       "Mengimplementasikan dan menyesuaikan fitur Magento 2, mengintegrasikan aplikasi dengan layanan backend, GraphQL, API, CMS, sistem pembayaran, dan platform pihak ketiga.",
     "Worked on core e-commerce functionality: product catalogs, checkout, customer features, payment methods, and analytics tracking with Google Tag Manager and GA4.":
@@ -181,8 +153,8 @@
       "Mengerjakan situs e-commerce Nick Scali Australia yang dibangun dengan arsitektur headless menggunakan Contentful CMS, React PWA, dan GraphQL.",
     "Customized League World's Shopify storefront, covering storefront features, product catalog management, and third-party integrations.":
       "Menyesuaikan storefront Shopify League World: fitur storefront, manajemen katalog produk, dan integrasi pihak ketiga.",
-    "Developed and customized MODENA's storefront on Magento 2 with the Hyvä theme, focusing on responsive layouts and frontend performance.":
-      "Mengembangkan dan menyesuaikan storefront MODENA di Magento 2 dengan tema Hyvä, dengan fokus pada tata letak responsif dan performa frontend.",
+    "Developed and customized MODENA's storefront on Magento 2 with the Hyvä theme, focusing on responsive layouts and performance.":
+      "Mengembangkan dan menyesuaikan storefront MODENA di Magento 2 dengan tema Hyvä, dengan fokus pada tata letak responsif dan performa.",
     "Built and maintained Batikkeris' PWA storefront with Next.js and a headless Magento GraphQL API, covering catalog, checkout, i18n, offline support, and multi-environment deployment with Docker and Jenkins.":
       "Membangun dan memelihara storefront PWA Batikkeris dengan Next.js dan headless Magento GraphQL API, mencakup katalog, checkout, i18n, dukungan offline, serta deployment multi-lingkungan dengan Docker dan Jenkins.",
     "Contributed to Klamby's Magento 2 storefront with the Hyvä theme, using Tailwind CSS and Alpine.js for responsive layouts and fast page delivery.":
@@ -222,13 +194,13 @@
   var BLOCKS = {
     en: {
       "hero.sub":
-        '<strong>Software Engineer and Frontend Engineer</strong> who also teaches as a <strong>Lecturer</strong> in Informatics. I build and maintain web appications such as e-commerce platforms and academic systems, working mainly in React, Next.js, Laravel, Magento 2, and GraphQL.',
+        '<strong>Software Engineer</strong> who works on full-stack web applications and teaches as a <strong>Lecturer</strong> in Informatics. I build and maintain web applications such as e-commerce platforms, academic systems, ERP, and POS with React, Next.js, Laravel, PHP, Magento 2, and GraphQL.',
       "about.title":
         'Software engineering <span class="gradient-text">and lecturer</span>',
       // "about.subtitle":
       //   'I build web applications across e-commerce and academic systems, and I teach software engineering. Industry work keeps the teaching current; teaching keeps the fundamentals sharp.',
       "about.p1":
-        'I build and maintain web applications such as e-commerce platforms and academic systems using React, Next.js, Laravel, Magento 2, PWA, GraphQL, and Shopify, along with the third-party services each one depends on. I also teach in the Informatics Department.',
+        'I build and maintain full-stack web applications such as e-commerce platforms, academic systems, ERP, and POS using React, Next.js, Laravel, PHP, Magento 2, PWA, GraphQL, and Shopify, along with the third-party services each one depends on. I also teach in the Informatics Department.',
       "about.p2":
         'Most of my work sits between a business requirement and a working release: understanding the requirement, shaping the technical approach, then carrying it through implementation, debugging, performance work, deployment, and maintenance.',
       "about.p3":
@@ -246,13 +218,13 @@
     },
     id: {
       "hero.sub":
-        '<strong>Software Engineer dan Frontend Engineer</strong> yang juga mengajar sebagai <strong>Dosen</strong> Informatika. Saya membangun dan memelihara aplikasi web seperti platform e-commerce dan sistem akademik, dengan React, Next.js, Laravel, Magento 2, dan GraphQL.',
+        '<strong>Software Engineer</strong> yang mengerjakan aplikasi web full-stack dan mengajar sebagai <strong>Dosen</strong> Informatika. Saya membangun dan memelihara aplikasi web seperti platform e-commerce, sistem akademik, ERP, dan POS dengan React, Next.js, Laravel, PHP, Magento 2, dan GraphQL.',
       "about.title":
         'Software engineer <span class="gradient-text">dan dosen</span>',
       // "about.subtitle":
       //   'Saya mengembangkan aplikasi web, platform e-commerce maupun sistem akademik, sekaligus mengajar Rekayasa Perangkat Lunak, dengan mengintegrasikan pengalaman industri ke dalam pembelajaran agar tetap relevan dan berlandaskan prinsip-prinsip dasar teknik.',
       "about.p1":
-        'Saya membangun serta memelihara aplikasi web seperti platform e-commerce dan sistem akademik dengan React, Next.js, Laravel, Magento 2, PWA, GraphQL, dan Shopify, serta layanan pihak ketiga yang dibutuhkan masing-masing sistem. Selain itu, saya juga mengajar di bidang teknologi informasi.',
+        'Saya membangun serta memelihara aplikasi web full-stack seperti platform e-commerce, sistem akademik, ERP, dan POS dengan React, Next.js, Laravel, PHP, Magento 2, PWA, GraphQL, dan Shopify, serta layanan pihak ketiga yang dibutuhkan masing-masing sistem. Selain itu, saya juga mengajar di bidang teknologi informasi.',
       "about.p2":
         'Sebagian besar pekerjaan saya berada di antara kebutuhan bisnis dan rilis yang berjalan: memahami kebutuhan, menyusun pendekatan teknis, lalu mengawalnya sampai implementasi, debugging, optimasi performa, deployment, dan pemeliharaan.',
       "about.p3":
@@ -424,14 +396,14 @@
       return lang === "id"
         ? [
             "Software Engineer",
-            "Frontend Engineer",
-            "Pengembangan Aplikasi Web",
+            "Full-Stack Web Developer",
+            "Teknologi E-Commerce",
             "Dosen"
           ]
         : [
             "Software Engineer",
-            "Frontend Engineer",
-            "Web Application Development",
+            "Full-Stack Web Developer",
+            "E-Commerce Technology",
             "Lecturer"
           ];
     },
