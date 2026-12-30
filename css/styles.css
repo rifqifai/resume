@@ -637,6 +637,7 @@ button { font-family: inherit; }
   align-items: center;
   overflow: hidden;
   padding: 140px 0 80px;
+  background: var(--bg-soft);
 }
 
 .blob {
@@ -685,7 +686,7 @@ button { font-family: inherit; }
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 0%, transparent 70%);
-  opacity: .5;
+  /* opacity: .5; */
   pointer-events: none;
 }
 
